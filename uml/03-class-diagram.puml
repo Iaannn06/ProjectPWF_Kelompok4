@@ -1,0 +1,104 @@
+@startuml 03-class-diagram
+
+package "Models" {
+    abstract class Model {
+        # fillable: array
+        # hidden: array
+        + save(): bool
+        + delete(): bool
+        + update(array): bool
+        + find(id): Model
+        + all(): Collection
+    }
+    
+    class User {
+        - id: uint
+        - name: string
+        - email: string
+        - phone: string
+        - address: string
+        - password: string
+        - email_verified_at: datetime
+        - remember_token: string
+        - created_at: timestamp
+        - updated_at: timestamp
+        + getAuthPassword(): string
+        + getRememberTokenName(): string
+    }
+    
+    class Kategori {
+        - id: uint
+        - nama_kategori: string
+        - deleted_at: timestamp
+        - created_at: timestamp
+        - updated_at: timestamp
+        + restore(): bool
+        + forceDelete(): bool
+    }
+    
+    class Produk {
+        - id: uint
+        - id_kategori: uint
+        - gambar: string
+        - nama_produk: string
+        - deskripsi: text
+        - harga_jual: decimal
+        - deleted_at: timestamp
+        - created_at: timestamp
+        - updated_at: timestamp
+        + getKategori(): Kategori
+        + restore(): bool
+        + forceDelete(): bool
+    }
+    
+    interface SoftDeletes {
+        - deleted_at: timestamp
+        + restore(): bool
+        + forceDelete(): bool
+        + onlyTrashed(): Builder
+        + withTrashed(): Builder
+    }
+}
+
+package "Controllers" {
+    abstract class Controller {
+        # middleware: array
+    }
+    
+    class HomeController {
+        + index(): View
+        + produk(category: string): View
+        + kategori(category: string): View
+        + search(query: string): View
+        + redir_admin(): RedirectResponse
+    }
+    
+    class AdminController {
+        + index(): View
+        + produk(): View
+        + delete_produk(id: uint): RedirectResponse
+        + edit_produk(request: Request): View
+        + create_produk(request: Request): RedirectResponse
+        + update_produk(request: Request): RedirectResponse
+        + kategori(): View
+        + delete_kategori(id: uint): RedirectResponse
+        + create_kategori(request: Request): RedirectResponse
+        + update_kategori(request: Request): RedirectResponse
+        + profil(): View
+        + update_profil(request: Request): RedirectResponse
+    }
+}
+
+User --|> Model
+Kategori --|> Model
+Produk --|> Model
+
+Kategori ..|> SoftDeletes
+Produk ..|> SoftDeletes
+
+HomeController --|> Controller
+AdminController --|> Controller
+
+Produk "*" --> "1" Kategori : has
+
+@enduml

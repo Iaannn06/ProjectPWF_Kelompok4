@@ -1,0 +1,50 @@
+@startuml 01-usecase-diagram
+!include <C4/C4_Context>
+
+left to right direction
+
+:Customer: as Customer
+:Admin: as Admin
+
+rectangle "Toko App System" {
+    usecase "UC1: View Homepage" as UC1
+    usecase "UC2: Browse Products\nby Category" as UC2
+    usecase "UC3: Search Products" as UC3
+    usecase "UC4: View Product\nDetails" as UC4
+    usecase "UC5: Login" as UC5
+    usecase "UC6: Manage Products" as UC6
+    usecase "UC7: Create Product" as UC7
+    usecase "UC8: Edit Product" as UC8
+    usecase "UC9: Delete Product" as UC9
+    usecase "UC10: Manage Categories" as UC10
+    usecase "UC11: Create Category" as UC11
+    usecase "UC12: Edit Category" as UC12
+    usecase "UC13: Delete Category" as UC13
+    usecase "UC14: Manage Profile" as UC14
+    usecase "UC15: Update Profile" as UC15
+    usecase "UC16: View Dashboard" as UC16
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+
+Admin --> UC5
+Admin --> UC16
+Admin --> UC6
+Admin --> UC10
+Admin --> UC14
+
+UC6 .> UC7 : includes
+UC6 .> UC8 : includes
+UC6 .> UC9 : includes
+
+UC10 .> UC11 : includes
+UC10 .> UC12 : includes
+UC10 .> UC13 : includes
+
+UC14 .> UC15 : includes
+
+@enduml

@@ -1,0 +1,75 @@
+@startuml 04-database-er-diagram
+
+entity users {
+    * id : int <<PK>>
+    --
+    * name : string
+    * email : string <<UK>>
+    phone : string
+    address : string
+    * password : string
+    email_verified_at : timestamp
+    remember_token : string
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity kategori {
+    * id : int <<PK>>
+    --
+    * nama_kategori : string
+    deleted_at : timestamp
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity produk {
+    * id : int <<PK>>
+    --
+    * id_kategori : int <<FK>>
+    * gambar : string
+    * nama_produk : string
+    deskripsi : text
+    * harga_jual : decimal
+    deleted_at : timestamp
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity personal_access_tokens {
+    * id : int <<PK>>
+    --
+    * tokenable_id : int <<FK>>
+    * tokenable_type : string
+    * name : string
+    * token : string <<UK>>
+    abilities : text
+    last_used_at : timestamp
+    expires_at : timestamp
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity password_resets {
+    * email : string <<PK>>
+    --
+    * token : string
+    created_at : timestamp
+}
+
+entity failed_jobs {
+    * id : int <<PK>>
+    --
+    * uuid : string <<UK>>
+    * connection : string
+    * queue : string
+    * payload : text
+    * exception : text
+    failed_at : timestamp
+}
+
+users ||--o{ personal_access_tokens : generates
+users ||--o{ password_resets : requests
+kategori ||--o{ produk : contains
+
+@enduml

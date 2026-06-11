@@ -1,0 +1,41 @@
+@startuml 02-architecture-diagram
+
+actor "User" as user
+
+participant "Web Browser" as browser
+participant "Router" as router
+participant "Middleware" as middleware
+participant "HomeController" as homeCtrl
+participant "AdminController" as adminCtrl
+participant "User Model" as userModel
+participant "Kategori Model" as kategoriModel
+participant "Produk Model" as produkModel
+participant "Eloquent ORM" as eloquent
+database "MySQL" as mysql
+
+user -> browser: Open App
+browser -> router: HTTP Request
+router -> middleware: Route Matching
+middleware -> homeCtrl: Public Access
+middleware -> adminCtrl: Admin Access
+homeCtrl -> userModel: Query
+homeCtrl -> kategoriModel: Query
+homeCtrl -> produkModel: Query
+adminCtrl -> userModel: CRUD
+adminCtrl -> kategoriModel: CRUD
+adminCtrl -> produkModel: CRUD
+userModel -> eloquent: ORM
+kategoriModel -> eloquent: ORM
+produkModel -> eloquent: ORM
+eloquent -> mysql: SQL Query
+mysql -> eloquent: Results
+eloquent -> userModel: Data
+eloquent -> kategoriModel: Data
+eloquent -> produkModel: Data
+userModel -> homeCtrl: Data
+kategoriModel -> homeCtrl: Data
+produkModel -> homeCtrl: Data
+homeCtrl -> browser: Render View
+browser -> user: Display
+
+@enduml
